@@ -1,0 +1,5 @@
+Scenario,Growth_Shock,Interest_Shock,Primary_Shock,SFA
+Baseline (IMF WEO),8.8,4.3,-0.7,0.2
+Growth shock (-2pp real),6.6,4.3,-0.7,0.2
+Rate shock (+3pp),8.8,7.3,-0.7,0.2
+Combined shock,6.6,7.3,-2.2,0.2

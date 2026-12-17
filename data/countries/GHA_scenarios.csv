@@ -1,0 +1,7 @@
+Scenario,Growth_Shock,Interest_Shock,Primary_Shock,SFA
+Baseline (IMF WEO),13.4,7.0,0.5,2.5
+Growth shock (-2pp real),11.2,7.0,0.5,2.5
+Rate shock (+3pp),13.4,10.0,0.5,2.5
+Disinflation (CPI to 4%),9.2,7.0,0.5,2.5
+Cedi shock (2x other flows),13.4,7.0,0.5,5.0
+Combined shock,11.2,10.0,-1.0,2.5
