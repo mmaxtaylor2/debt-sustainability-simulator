@@ -10,13 +10,15 @@ def run_scenarios(baseline, shock_scenarios, years):
         growth = row["Growth_Shock"] / 100
         rate = row["Interest_Shock"] / 100
         primary = row["Primary_Shock"] / 100
+        sfa = row.get("SFA", 0) / 100  # optional column
 
         df = project_debt_path(
             baseline=baseline,
             growth=growth,
             rate=rate,
             primary=primary,
-            years=years
+            years=years,
+            sfa=sfa
         )
         df["Scenario"] = row["Scenario"]
         outputs.append(df)
