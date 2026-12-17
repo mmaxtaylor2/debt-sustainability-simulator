@@ -8,6 +8,13 @@ A Python-based analytical project that models medium-term sovereign debt sustain
 
 The objective is to quantify how interest-growth differentials, fiscal consolidation paths, and macro shocks influence debt-to-GDP ratios and interest burdens over time.
 
+## Results at a Glance
+
+![Debt-to-GDP scenarios](assets/debt_paths.svg)
+
+- Starting from 91% debt-to-GDP (2024), the baseline path reaches about **132%** by 2034
+- A severe shock (−1% growth, 7% rates, −3% primary balance) pushes debt to about **242%** of GDP over the same horizon
+
 ## Problem Context
 
 Debt sustainability is often discussed qualitatively, but formal assessment requires quantifying the mechanics of debt accumulation. Rising interest costs, weak growth, and persistent deficits compound over time, producing nonlinear debt dynamics that are sensitive to both policy choices and macro conditions.
