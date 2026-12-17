@@ -8,13 +8,27 @@ A Python-based analytical project that models medium-term sovereign debt sustain
 
 The objective is to quantify how interest-growth differentials, fiscal consolidation paths, and macro shocks influence debt-to-GDP ratios and interest burdens over time.
 
-## Results at a Glance
+## Case Study: Ghana vs. Côte d'Ivoire
 
-![Debt-to-GDP scenarios](assets/debt_paths.svg)
+Two West African neighbors with similar-sized economies but different currency regimes: Ghana's floating **cedi** and Côte d'Ivoire's **CFA franc**, pegged to the euro. The simulator is run on both using IMF World Economic Outlook data (October 2026).
 
-- Starting from 91% debt-to-GDP (2024), the baseline path reaches about **132%** by 2034
-- A severe shock (−1% growth, 7% rates, −3% primary balance) pushes debt to about **242%** of GDP over the same horizon
+![Ghana vs. Côte d'Ivoire debt paths](assets/ghana_civ_debt_paths.svg)
 
+- Ghana's debt peaked at **92.7% of GDP in 2022**, the year it defaulted, then fell to 48.8% by 2025 through restructuring and high inflation
+- Côte d'Ivoire's debt climbed steadily from 37% (2019) to about 58% with no crisis (the 2012 drop is HIPC debt relief)
+
+![What moved debt from 2020 to 2025](assets/debt_drivers_2020_25.svg)
+
+- **Ghana:** inflation-driven nominal growth (30–44% in 2022–24) cut the debt ratio by 73 points, but the cedi's collapse and other off-budget flows added 39 points back
+- **Côte d'Ivoire:** debt rose 20 points from primary deficits and other flows. Low CFA-zone inflation means very little of it gets inflated away
+- The IMF's forward path for Ghana builds in about **2.5% of GDP a year** of these other flows, versus about 0.2% for Côte d'Ivoire
+
+![Ghana stress test](assets/ghana_stress_test.svg)
+
+- Ghana's baseline drifts down to about 45% of GDP by 2035. If inflation falls to 4% without lower rates, debt climbs to about **60%**; another cedi slide takes it to about **63%**; all shocks together reach about **77%**
+- Côte d'Ivoire's baseline reaches about 46%, but a combined shock (slower growth, +3pp rates, wider deficits) pushes it to about **84%**, because the peg rules out inflating debt down
+
+**Method notes:** effective interest rate = interest paid ÷ prior-year debt; nominal growth = real growth × CPI inflation (CPI as a deflator proxy). The model adds a stock-flow term for debt changes outside the budget, calibrated so the baseline reproduces the IMF path within 0.6 points through 2030. Inputs are in `data/countries/`, and the live app now has a country selector.
 ## Problem Context
 
 Debt sustainability is often discussed qualitatively, but formal assessment requires quantifying the mechanics of debt accumulation. Rising interest costs, weak growth, and persistent deficits compound over time, producing nonlinear debt dynamics that are sensitive to both policy choices and macro conditions.
