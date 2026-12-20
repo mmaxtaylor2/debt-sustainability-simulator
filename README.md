@@ -1,8 +1,6 @@
 # Debt Sustainability Simulator
 
-**Skills:** Python (pandas, Plotly) · Streamlit · IMF WEO data · debt dynamics · scenario analysis
-
-**Keywords:** Sovereign debt · Debt sustainability analysis · Macroeconomic modeling · Stress testing · Emerging markets
+**Skills:** Python (pandas, Plotly) · Streamlit · IMF WEO data · debt dynamics · scenario analysis · sovereign debt · debt sustainability analysis · macroeconomic modeling
 
 **[Live app](https://debt-sustainability-simulator-e9ubg42isrnqpa33nylg9a.streamlit.app)**
 
