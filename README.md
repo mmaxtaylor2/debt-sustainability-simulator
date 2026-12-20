@@ -2,6 +2,8 @@
 
 **Skills:** Python (pandas, Plotly) · Streamlit · IMF WEO data · debt dynamics · scenario analysis
 
+**Keywords:** Sovereign debt · Debt sustainability analysis · Macroeconomic modeling · Stress testing · Emerging markets
+
 **[Live app](https://debt-sustainability-simulator-e9ubg42isrnqpa33nylg9a.streamlit.app)**
 
 I wanted to compare two West African neighbors with very different currency setups: Ghana, with a floating cedi, and Côte d'Ivoire, whose CFA franc is pegged to the euro. The simulator projects debt-to-GDP under growth, interest rate, deficit and currency shocks, using IMF World Economic Outlook data (October 2026).
