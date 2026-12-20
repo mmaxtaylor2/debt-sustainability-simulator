@@ -1,37 +1,37 @@
 # Debt Sustainability Simulator
 
+**Skills:** Python (pandas, Plotly) · Streamlit · IMF WEO data · debt dynamics · scenario analysis
+
 **[Live app](https://debt-sustainability-simulator-e9ubg42isrnqpa33nylg9a.streamlit.app)**
 
-Projects a country's debt-to-GDP ratio under growth, interest rate, deficit and currency shocks, using the standard debt dynamics identity. It's applied to **Ghana vs. Côte d'Ivoire**: two West African neighbors with a floating cedi and a euro-pegged CFA franc. The data is IMF World Economic Outlook (October 2026).
+I wanted to compare two West African neighbors with very different currency setups: Ghana, with a floating cedi, and Côte d'Ivoire, whose CFA franc is pegged to the euro. The simulator projects debt-to-GDP under growth, interest rate, deficit and currency shocks, using IMF World Economic Outlook data (October 2026).
 
 ![Ghana vs. Côte d'Ivoire debt paths](assets/ghana_civ_debt_paths.svg)
 
-## Results
-
-- **Ghana's debt peaked at 92.7% of GDP in 2022**, the year it defaulted, then fell to 48.8% by 2025 through restructuring and high inflation
-- **Côte d'Ivoire's debt rose steadily** from 37% (2019) to about 58%, with no crisis
-- **Ghana's 2020–25 decline was mostly inflation:** high nominal growth cut 73 points, but the cedi's collapse added 39 back
-- **Stress tests to 2035:** Ghana rises from a 45% baseline to about 77% if every shock hits at once. Côte d'Ivoire rises from 46% to about 84%, because the peg rules out inflating debt away
+**What I found**
+- **Ghana's debt peaked at 92.7% of GDP in 2022,** the year it defaulted, then fell to 48.8% by 2025 through restructuring and high inflation
+- **Côte d'Ivoire's debt rose steadily** from 37% in 2019 to about 57–60%, with no crisis
+- **Most of Ghana's 2020–25 drop came from inflation.** High nominal growth relative to interest cut 73 points, but the cedi's collapse and other off-budget items added 39 back
+- **Stress tests to 2035:** if every shock hits at once, Ghana goes from a 45% baseline to about 77%. Côte d'Ivoire goes from 46% to about 84%, because the peg means it can't inflate its debt away
 
 ![Ghana stress test](assets/ghana_stress_test.svg)
 
-## How It Works
-
-- **Core equation:** next year's debt = (1 + interest rate) / (1 + nominal growth) × this year's debt − primary balance + other flows
-- **Calibration:** the "other flows" term (currency moves, arrears, off-budget items) is set so the baseline matches the IMF path within 0.6 points through 2030
-- **Scenarios:** slower growth, higher rates, disinflation, a currency slide, and all of them combined
-
-## Run It
-
+**Run it:**
 ```bash
 pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-```
-data/countries/     Ghana and Côte d'Ivoire inputs (IMF WEO)
-models/             debt dynamics and scenario engine
-streamlit_app.py    app with a country selector
-```
+**Notes:** the core equation is next year's debt = (1 + interest rate) ÷ (1 + nominal growth) × this year's debt − primary balance + other flows. I set "other flows" so the baseline matches the IMF path within 0.6 points through 2030. Data notes and caveats: [METHODOLOGY.md](METHODOLOGY.md).
 
-Full framework, data notes and caveats: [METHODOLOGY.md](METHODOLOGY.md)
+## Pipeline
+
+```mermaid
+flowchart LR
+    S0["IMF WEO<br/>Ghana and Côte d’Ivoire"]
+    S1["Debt dynamics<br/>r, g, primary balance"]
+    S2["Calibrate<br/>other flows"]
+    S3["Shock scenarios<br/>to 2035"]
+    S4["Streamlit app"]
+    S0 --> S1 --> S2 --> S3 --> S4
+```
